@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PennyPilot - Money Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>💜 PennyPilot</h2>
+
+        <nav>
+            <a href="#overview" class="active">▦ Overview</a>
+            <a href="#transactions">↕ Transactions</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <h3>Small steps add up!</h3>
+            <p>Track your money today and build better habits tomorrow.</p>
+        </div>
+
+        <p class="privacy">● Your data stays on this device</p>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="subtitle">YOUR MONEY, IN FOCUS</p>
+                <h1>Money Overview.</h1>
+                <p class="description">
+                    A clearer picture of your everyday spending.
+                </p>
+            </div>
+
+            <button id="themeToggle">☾ Dark Mode</button>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary" id="overview">
+
+            <div class="card income">
+                <p>Total Income</p>
+                <h2 id="totalIncome">₹0.00</h2>
+                <span>Money received ↗</span>
+            </div>
+
+            <div class="card expense">
+                <p>Total Expenses</p>
+                <h2 id="totalExpense">₹0.00</h2>
+                <span>Money spent ↘</span>
+            </div>
+
+            <div class="card balance">
+                <p>Available Balance</p>
+                <h2 id="balance">₹0.00</h2>
+                <span id="balanceMessage">Your starting point</span>
+            </div>
+
+        </section>
+
+        <!-- Form and Chart -->
+        <section class="content">
+
+            <div class="panel">
+                <h2>Add a Transaction</h2>
+                <p class="small-text">Keep your money records updated.</p>
+
+                <form id="transactionForm">
+
+                    <label for="description">Description</label>
+                    <input type="text" id="description"
+                        placeholder="e.g. College bus pass">
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount"
+                                placeholder="Enter amount" min="0.01" step="0.01">
+                        </div>
+
+                        <div>
+                            <label for="type">Type</label>
+                            <select id="type">
+                                <option value="expense">Expense</option>
+                                <option value="income">Income</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="category">Category</label>
+                            <select id="category">
+                                <option>Food</option>
+                                <option>Travel</option>
+                                <option>Education</option>
+                                <option>Shopping</option>
+                                <option>Bills</option>
+                                <option>Allowance</option>
+                                <option>Salary</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="date">Date</label>
+                            <input type="date" id="date">
+                        </div>
+
+                    </div>
+
+                    <p id="error" class="error" role="alert"></p>
+
+                    <button type="submit" class="add-btn">
+                        + Add Transaction
+                    </button>
+
+                </form>
+            </div>
+
+            <!-- Category Chart -->
+            <div class="panel">
+                <h2>Where It Goes</h2>
+                <p class="small-text">Your expenses by category.</p>
+
+                <div id="categoryChart" class="chart">
+                    <p class="empty-chart">
+                        Add an expense to see your spending breakdown.
+                    </p>
+                </div>
+
+                <div class="chart-footer">
+                    <span>● Expense categories</span>
+                    <strong id="chartTotal">₹0.00</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="panel history" id="transactions">
+
+            <div class="history-header">
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p class="small-text">Your money activity.</p>
+                </div>
+
+                <div class="actions">
+                    <select id="filterType">
+                        <option value="all">All Activity</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+
+                    <button id="exportBtn" class="export-btn">
+                        ↓ Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div id="transactionList">
+                <div class="empty-state">
+                    <h3>✨ A fresh start!</h3>
+                    <p>Your transactions will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PennyPilot | Made for mindful money habits ♥</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
